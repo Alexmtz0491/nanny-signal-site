@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Join a circle on Nanny Signal</title>
+<style>
+  body{font-family:Nunito,system-ui,sans-serif;background:#F4F1FF;color:#2B2550;margin:0;display:grid;place-items:center;min-height:100vh;padding:24px;text-align:center}
+  .card{background:#fff;border-radius:24px;padding:32px 24px;max-width:380px;box-shadow:0 8px 30px rgba(90,81,189,.15)}
+  h1{font-size:26px;margin:0 0 8px} p{line-height:1.5;margin:8px 0 20px}
+  a.btn{display:block;background:#5A51BD;color:#fff;text-decoration:none;padding:14px;border-radius:14px;font-weight:800;margin:10px 0}
+  a.alt{background:#EDEAFB;color:#5A51BD}
+</style></head><body><div class="card">
+  <h1>You've been added to a circle</h1>
+  <p>Someone trusts you with her little one(s). Joining Nanny Signal is free.</p>
+  <a class="btn" id="open" href="#">Open in Nanny Signal</a>
+  <a class="btn alt" id="get" href="https://play.google.com/store/apps/details?id=app.nannysignal.mobile">Get the app</a>
+</div>
+<script>
+  var t = new URLSearchParams(location.search).get("t") || "";
+  var link = "nannysignal://invite/" + encodeURIComponent(t);
+  document.getElementById("open").href = link;
+  if (t && /Android|iPhone/i.test(navigator.userAgent)) setTimeout(function(){ location.href = link; }, 400);
+</script></body></html>

@@ -8,8 +8,8 @@
   a.btn{display:block;background:#5A51BD;color:#fff;text-decoration:none;padding:14px;border-radius:14px;font-weight:800;margin:10px 0}
   a.alt{background:#EDEAFB;color:#5A51BD}
 </style></head><body><div class="card">
-  <h1>You've been added to a circle</h1>
-  <p>Someone trusts you with her little one(s). Joining Nanny Signal is free.</p>
+  <h1 id="h">You've been added to a circle</h1>
+  <p id="p">Someone trusts you with her little one(s). Joining Nanny Signal is free.</p>
   <a class="btn" id="open" href="#">Open in Nanny Signal</a>
   <a class="btn alt" id="get" href="https://play.google.com/store/apps/details?id=app.nannysignal.mobile">Get the app</a>
 </div>
@@ -18,4 +18,10 @@
   var link = "nannysignal://invite/" + encodeURIComponent(t);
   document.getElementById("open").href = link;
   if (t && /Android|iPhone/i.test(navigator.userAgent)) setTimeout(function(){ location.href = link; }, 400);
+
+  // Spanish and French for people whose phone uses them.
+  var L = { es: ["Te añadieron a un círculo", "Alguien confía en ti para cuidar de sus pequeños. Unirte a Nanny Signal es gratis.", "Abrir en Nanny Signal", "Descargar la app"],
+            fr: ["Vous avez été ajoutée à un cercle", "Quelqu'un vous fait confiance pour veiller sur ses petits. Rejoindre Nanny Signal est gratuit.", "Ouvrir dans Nanny Signal", "Obtenir l'application"] };
+  var tr = L[(navigator.language || "en").slice(0, 2)];
+  if (tr) { document.documentElement.lang = (navigator.language || "en").slice(0, 2); document.getElementById("h").textContent = tr[0]; document.getElementById("p").textContent = tr[1]; document.getElementById("open").textContent = tr[2]; document.getElementById("get").textContent = tr[3]; document.title = tr[0]; }
 </script></body></html>
